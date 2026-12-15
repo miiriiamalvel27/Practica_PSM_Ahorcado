@@ -30,4 +30,19 @@ public class Ahorcado {
     public String mostrarPalabra() {
         return new String(palabraVisible);
     }
+
+        public boolean intentarLetra(char letra) {
+
+        boolean acertada = false;
+
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+
+            if (palabraSecreta.charAt(i) == letra) {
+                palabraVisible[i] = letra;
+                acertada = true;
+            }
+        }
+
+        return acertada;
+    }
 }
