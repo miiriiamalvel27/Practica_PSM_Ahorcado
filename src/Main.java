@@ -18,14 +18,10 @@ public class Main {
         System.out.println("Errores: " + juego.getErrores()
                 + "/" + juego.getMaxErrores());
 
-        while (true) {
+        while (!juego.haGanado() && !juego.haPerdido()) {
 
-            System.out.print("Introduce una letra (0 para salir): ");
+            System.out.print("Introduce una letra: ");
             String entrada = teclado.nextLine().trim().toLowerCase();
-
-            if (entrada.equals("0")) {
-                break;
-            }
 
             if (entrada.length() != 1 ||
                 !Character.isLetter(entrada.charAt(0))) {
@@ -49,6 +45,19 @@ public class Main {
             System.out.println("Errores: " + juego.getErrores()
                     + "/" + juego.getMaxErrores());
         }
+
+        System.out.println("================================");
+
+        if (juego.haGanado()) {
+            System.out.println("ENHORABUENA! HAS GANADO.");
+        } else {
+            System.out.println("HAS PERDIDO.");
+        }
+
+        System.out.println("La palabra era: "
+                + juego.getPalabraSecreta());
+
+        System.out.println("================================");
 
         teclado.close();
     }
