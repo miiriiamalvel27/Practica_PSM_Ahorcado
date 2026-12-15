@@ -11,7 +11,12 @@ public class Main {
         System.out.println("       JUEGO DEL AHORCADO");
         System.out.println("================================");
 
+        juego.mostrarAhorcado();
+
         System.out.println("Palabra: " + juego.mostrarPalabra());
+
+        System.out.println("Errores: " + juego.getErrores()
+                + "/" + juego.getMaxErrores());
 
         while (true) {
 
@@ -37,7 +42,12 @@ public class Main {
                 System.out.println("Letra incorrecta.");
             }
 
+            juego.mostrarAhorcado();
+
             System.out.println("Palabra: " + juego.mostrarPalabra());
+
+            System.out.println("Errores: " + juego.getErrores()
+                    + "/" + juego.getMaxErrores());
         }
 
         teclado.close();
