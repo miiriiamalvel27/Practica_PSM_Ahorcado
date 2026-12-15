@@ -90,4 +90,23 @@ public class Ahorcado {
         System.out.println("        |");
         System.out.println("=========");
     }
+
+        public boolean haGanado() {
+
+        for (char letra : palabraVisible) {
+            if (letra == '-') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public boolean haPerdido() {
+        return errores >= MAX_ERRORES;
+    }
+
+    public String getPalabraSecreta() {
+        return palabraSecreta;
+    }
 }
