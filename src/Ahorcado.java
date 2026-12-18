@@ -1,12 +1,18 @@
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
+import java.util.Locale;
 
 public class Ahorcado {
 
     private String palabraSecreta;
     private char[] palabraVisible;
     private int errores;
+    private Set<Character> letrasUtilizadas;
+
     private static final int MAX_ERRORES = 6;
 
+    // Constructor original: seleccion aleatoria
     public Ahorcado() {
 
         String[] palabras = {
@@ -20,7 +26,32 @@ public class Ahorcado {
 
         Random aleatorio = new Random();
 
-        palabraSecreta = palabras[aleatorio.nextInt(palabras.length)];
+        palabraSecreta =
+                palabras[aleatorio.nextInt(palabras.length)];
+
+        inicializarPartida();
+    }
+
+    // Nuevo constructor: palabra introducida por un jugador
+    public Ahorcado(String palabra) {
+
+        if (palabra == null || palabra.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La palabra no puede estar vacia.");
+        }
+
+        palabraSecreta = palabra.trim().toLowerCase(Locale.ROOT);
+
+        if (!palabraSecreta.matches("[\\p{L}]+")) {
+            throw new IllegalArgumentException(
+                    "La palabra solo puede contener letras.");
+        }
+
+        inicializarPartida();
+    }
+
+    // Inicializacion comun de ambas modalidades
+    private void inicializarPartida() {
 
         palabraVisible = new char[palabraSecreta.length()];
 
@@ -29,13 +60,28 @@ public class Ahorcado {
         }
 
         errores = 0;
+        letrasUtilizadas = new HashSet<>();
     }
 
     public String mostrarPalabra() {
         return new String(palabraVisible);
     }
 
+    // Comprueba si una letra ya fue utilizada
+    public boolean yaIntentada(char letra) {
+        return letrasUtilizadas.contains(
+                Character.toLowerCase(letra));
+    }
+
     public boolean intentarLetra(char letra) {
+
+        letra = Character.toLowerCase(letra);
+
+        if (yaIntentada(letra)) {
+            return false;
+        }
+
+        letrasUtilizadas.add(letra);
 
         boolean acertada = false;
 
@@ -91,7 +137,7 @@ public class Ahorcado {
         System.out.println("=========");
     }
 
-        public boolean haGanado() {
+    public boolean haGanado() {
 
         for (char letra : palabraVisible) {
             if (letra == '-') {
